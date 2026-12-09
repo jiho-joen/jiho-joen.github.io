@@ -6,12 +6,17 @@ const project = PROJECTS[index] || PROJECTS[0];
 if (project.id === 3) {
   const detail = document.getElementById("project-detail");
   const template = document.getElementById("weird-plant-shop-template");
-  detail.classList.add("project-detail-plant");
   detail.replaceChildren(template.content.cloneNode(true));
 } else {
   document.getElementById("project-title-kr").textContent = project.titleKr;
   document.getElementById("project-title-en").textContent = project.titleEn;
-  document.getElementById("project-category").textContent = project.category;
+  const categories = project.categories.map((category) => {
+    const item = document.createElement("li");
+    item.className = "project-category-item";
+    item.textContent = category;
+    return item;
+  });
+  document.getElementById("project-category").replaceChildren(...categories);
   document.getElementById("project-year").textContent = project.year;
   document.getElementById("project-summary").textContent = project.summary;
   document.getElementById("project-desc").textContent = project.body;
@@ -73,7 +78,7 @@ mobilePager.addEventListener("change", renderPagerLabels);
 
 if (project.book) {
   const viewer = document.createElement("script");
-  viewer.src = "project-book.js?v=20261124-1";
+  viewer.src = "project-book.js?v=20261209-1";
   viewer.onload = () => mountProjectBook(
     document.getElementById("project-book"),
     project.book,

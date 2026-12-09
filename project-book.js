@@ -18,7 +18,6 @@ function mountProjectBook(viewer, book, fallback) {
   const ratio = book.widthMm / book.heightMm;
   const inset = 8;
   let page = 1;
-  let single = false;
   let width = 0;
   let height = 0;
   let pageWidth = 0;
@@ -50,14 +49,12 @@ function mountProjectBook(viewer, book, fallback) {
   }
 
   function spread(number) {
-    if (single) return [number];
     if (number === 1) return [0, 1];
     const left = number - number % 2;
     return [left, left < book.count ? left + 1 : 0];
   }
 
   function destination(number, direction) {
-    if (single) return number + direction;
     const left = spread(number)[0];
     if (direction > 0) return left + 2;
     return left === 2 ? 1 : left - 2;
@@ -89,7 +86,6 @@ function mountProjectBook(viewer, book, fallback) {
   }
 
   function spine(number) {
-    if (single) return (width - pageWidth) / 2;
     if (number === 1) return (width - pageWidth) / 2;
     if (!spread(number)[1]) return (width + pageWidth) / 2;
     return width / 2;
@@ -104,12 +100,8 @@ function mountProjectBook(viewer, book, fallback) {
   function drawSpread(number) {
     const center = spine(number);
     const [left, right] = spread(number);
-    if (single) {
-      drawPage(left, center);
-    } else {
-      drawPage(left, center - pageWidth);
-      drawPage(right, center);
-    }
+    drawPage(left, center - pageWidth);
+    drawPage(right, center);
   }
 
   function drawCurl(axis, side, progress, front, reverse) {
@@ -183,12 +175,6 @@ function mountProjectBook(viewer, book, fallback) {
       return;
     }
     const { target, direction, progress } = turn;
-    if (single) {
-      drawSpread(target);
-      const axis = spine(page) + (direction < 0 ? pageWidth : 0);
-      drawCurl(axis, direction, progress, page, 0);
-      return;
-    }
     const oldPages = spread(page);
     const newPages = spread(target);
     const axis = spine(page) + (spine(target) - spine(page)) * progress;
@@ -209,9 +195,8 @@ function mountProjectBook(viewer, book, fallback) {
     drag = undefined;
     width = viewer.clientWidth;
     if (!width) return;
-    single = width < 632;
     const availableWidth = Math.max(1, width - inset * 2);
-    pageWidth = Math.min(availableWidth / (single ? 1 : 2), book.widthMm * cssPixelsPerMm);
+    pageWidth = Math.min(availableWidth / 2, book.widthMm * cssPixelsPerMm);
     pageHeight = pageWidth / ratio;
     height = pageHeight + inset * 2;
     devicePixelRatio = window.devicePixelRatio || 1;
@@ -315,11 +300,11 @@ function mountProjectBook(viewer, book, fallback) {
     if (!event.isPrimary || event.button !== 0 || pending || turn) return;
     const x = event.offsetX;
     const center = spine(page);
-    const left = single || page === 1 ? center : center - pageWidth;
-    const right = single || spread(page)[1] ? center + pageWidth : center;
+    const left = page === 1 ? center : center - pageWidth;
+    const right = spread(page)[1] ? center + pageWidth : center;
     if (x < left || x > right) return;
-    const direction = x >= (single ? (left + right) / 2 : center) ? 1 : -1;
-    if (!(single && event.pointerType === "touch") && !valid(destination(page, direction))) return;
+    const direction = x >= center ? 1 : -1;
+    if (event.pointerType !== "touch" && !valid(destination(page, direction))) return;
     drag = { id: event.pointerId, direction, start: event.clientX, y: event.clientY };
     canvas.setPointerCapture(event.pointerId);
   });
@@ -329,7 +314,7 @@ function mountProjectBook(viewer, book, fallback) {
     const delta = drag.start - event.clientX;
     if (Math.abs(delta) < 7 && !turn) return;
     if (!turn) {
-      const direction = single && event.pointerType === "touch" ? Math.sign(delta) : drag.direction;
+      const direction = event.pointerType === "touch" ? Math.sign(delta) : drag.direction;
       const target = destination(page, direction);
       if (!valid(target)) return;
       if (motion.matches || !spread(target).every((number) => !number || images.has(number))) {
