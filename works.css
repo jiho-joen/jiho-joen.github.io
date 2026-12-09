@@ -14,7 +14,6 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: "Asta Sans", "Gothic A1", sans-serif;
 }
 
 /* ---------- Top nav ---------- */
@@ -41,7 +40,7 @@ body {
 }
 
 .nav-link.active {
-  font-weight: 700;
+  font-weight: var(--english-emphasis-weight);
 }
 
 .nav-link:hover,
@@ -199,6 +198,7 @@ body {
 
 .card-image-wrap::before {
   content: "soon";
+  letter-spacing: var(--english-letter-spacing);
   position: absolute;
   top: 14px;
   left: 14px;
@@ -211,7 +211,7 @@ body {
   background: #01ff00;
   color: #000000;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: var(--english-emphasis-weight);
   line-height: 1.6;
   transform: rotate(-20deg);
   pointer-events: none;

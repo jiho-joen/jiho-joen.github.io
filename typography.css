@@ -1,0 +1,24 @@
+:root {
+  --english-letter-spacing: -0.03em;
+  --english-emphasis-weight: 500;
+}
+
+body {
+  font-family: "Work Sans", "Pretendard Variable", sans-serif;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+:lang(en) {
+  letter-spacing: var(--english-letter-spacing);
+}
+
+[lang="en"] [lang="ko"] {
+  letter-spacing: normal;
+}
+
+:is(strong, b):lang(en) {
+  font-weight: var(--english-emphasis-weight);
+}

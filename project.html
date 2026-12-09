@@ -6,14 +6,16 @@
 <title>Oho Studio — Project</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Asta+Sans:wght@400;500;700;800&family=Gothic+A1:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="works.css?v=20261123-3">
-<link rel="stylesheet" href="project.css?v=20261124-1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@100..900&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="typography.css?v=20261209-2">
+<link rel="stylesheet" href="works.css?v=20261209-12">
+<link rel="stylesheet" href="project.css?v=20261209-13">
 <link rel="stylesheet" href="cursor.css?v=20260811-2">
 </head>
 <body>
 
-<header class="top-nav">
+<header lang="en" class="top-nav">
   <a class="nav-link nav-left" href="works.html">Works</a>
   <a class="logo" href="index.html">Oho</a>
   <a class="nav-link nav-right" href="about.html">About</a>
@@ -22,9 +24,9 @@
 <main class="project-detail" id="project-detail">
   <div class="project-head">
     <h1 class="project-title-kr" id="project-title-kr"></h1>
-    <h2 class="project-title-en" id="project-title-en"></h2>
+    <h2 lang="en" class="project-title-en" id="project-title-en"></h2>
     <div class="project-meta">
-      <span class="card-tag" id="project-category"></span>
+      <span lang="en" class="card-tag" id="project-category"></span>
       <span class="project-year" id="project-year"></span>
     </div>
     <p class="project-summary" id="project-summary"></p>
@@ -34,7 +36,7 @@
     <img class="project-image" id="project-image" alt="">
   </div>
 
-  <section class="project-book" id="project-book" aria-label="얼어죽어도 테니스 책 보기" hidden>
+  <section class="project-book" id="project-book" aria-labelledby="project-title-en" hidden>
     <canvas class="project-book-canvas" aria-hidden="true"></canvas>
     <p class="project-book-error" role="status"></p>
     <div class="project-book-controls">
@@ -52,18 +54,83 @@
   <p class="project-desc" id="project-desc"></p>
 </main>
 
-<nav class="project-pager">
+<template id="weird-plant-shop-template">
+  <article class="plant-project" aria-labelledby="plant-project-title">
+    <div class="plant-title">
+      <h1 id="plant-project-title">괴상식물상점<span lang="en">Weird Plant Shop</span></h1>
+      <ul aria-label="프로젝트 유형"><li lang="en">Identity</li><li lang="en">Application</li></ul>
+    </div>
+
+    <img src="assets/projects/weird-plant-shop/hero-small.webp"
+        srcset="assets/projects/weird-plant-shop/hero-small.webp 1400w, assets/projects/weird-plant-shop/hero.webp 2800w"
+        sizes="(min-width: 1440px) 1400px, (max-width: 767px) calc(100vw - 16px), calc(100vw - 40px)" width="1400" height="800" alt="괴상식물상점 로고가 새겨진 검은 화분과 괴근식물" fetchpriority="high">
+
+    <div class="plant-intro">
+      <div lang="ko">
+        <p>괴상식물상점은 척박한 땅에서 자라는 ‘괴근식물’을 판매하는 플랜트샵입니다.<br>
+          괴근식물 마니아를 위한 <span lang="en">CI</span> 개발 및 브랜드 디자인 시스템을 정립했습니다.<br>
+          아프리카의 척박한 땅에서 자라는 특유의 생명력과 강인함을 키워드로 비주얼을 전개했습니다.
+          좌우대칭(<span lang="en">Symmetry</span>)과 상형문자를 모티프로 하여 아이덴티티를 제작하였습니다.</p>
+        <p class="plant-meta">작업범위:  <span lang="en">bx, logo, application</span><br>
+          의뢰: 개인작업<br>
+          제작시기: 2024.04-06</p>
+      </div>
+      <div lang="en">
+        <p>Weird Plant Shop sells caudiciform plants that thrive in harsh soil. I developed a corporate identity and brand design system for enthusiasts of these plants. The visual direction draws on the vitality and resilience of plants that grow in Africa’s unforgiving terrain. Bilateral symmetry and pictograms form the basis of the identity.</p>
+        <p class="plant-meta">Scope of work: Brand experience, logo, and applications<br>
+          Commission: Self-initiated project<br>
+          Production period: April–June 2024</p>
+      </div>
+    </div>
+
+    <img src="assets/projects/weird-plant-shop/design-motif.webp" width="1400" height="800" alt="Design Motif. 괴근식물의 생명력과 강인함, 낯선 아름다움을 세 가지 이미지와 한·영 캡션으로 소개" loading="lazy" decoding="async">
+
+    <section class="plant-gallery" aria-label="브랜드 아이덴티티와 적용 사례">
+      <img src="assets/projects/weird-plant-shop/identity-system.webp" width="1400" height="800" alt="BI Design System. 기본 로고, 로고 배리에이션, 브랜드 키워드, 서체 및 컬러" loading="lazy" decoding="async">
+      <div class="plant-pair">
+        <img src="assets/projects/weird-plant-shop/logo-construction.webp" width="700" height="788" alt="좌우대칭을 보여주는 로고 구조선" loading="lazy" decoding="async">
+        <img src="assets/projects/weird-plant-shop/logo-detail.webp" width="700" height="788" alt="확대된 한글 레터링 로고" loading="lazy" decoding="async">
+      </div>
+      <p class="plant-logo-caption">좌우대칭(<span lang="en">Symmetry</span>)과 상형문자를 모티프로 하여 아이덴티티를 제작하였습니다.<br>
+        다양한 매체에 활용할 수 있게끔, 여러 형태의 바리에이션 로고를 제작하였습니다.</p>
+      <div class="plant-pair plant-pair-inset">
+        <img src="assets/projects/weird-plant-shop/logo-basic.webp" width="694" height="788" alt="Basic. 기본 로고와 여백 및 최소 사용 규격" loading="lazy" decoding="async">
+        <img src="assets/projects/weird-plant-shop/logo-variations.webp" width="694" height="788" alt="Variation. 세로형, 가로형, 원형 로고 배리에이션" loading="lazy" decoding="async">
+      </div>
+      <img src="assets/projects/weird-plant-shop/wall-sign-small.webp"
+        srcset="assets/projects/weird-plant-shop/wall-sign-small.webp 1400w, assets/projects/weird-plant-shop/wall-sign.webp 2800w"
+        sizes="(min-width: 1440px) 1400px, (max-width: 767px) calc(100vw - 16px), calc(100vw - 40px)" width="1400" height="788" alt="콘크리트 벽에 설치한 흰색 돌출 간판" loading="lazy" decoding="async">
+      <div class="plant-pair">
+        <img src="assets/projects/weird-plant-shop/pole-sign.webp" width="700" height="788" alt="기둥에 설치한 검은색 세로형 간판" loading="lazy" decoding="async">
+        <img src="assets/projects/weird-plant-shop/ashtray.webp" width="700" height="788" alt="빨간 로고를 인쇄한 검은 재떨이" loading="lazy" decoding="async">
+      </div>
+      <div class="plant-pair plant-pair-packaging">
+        <img src="assets/projects/weird-plant-shop/shopping-bag.webp" width="947" height="788" alt="괴상식물상점 쇼핑백을 든 인물" loading="lazy" decoding="async">
+        <img src="assets/projects/weird-plant-shop/bag-design.webp" width="453" height="788" alt="삼각형 쇼핑백의 두 가지 형태" loading="lazy" decoding="async">
+      </div>
+      <div class="plant-pair">
+        <img src="assets/projects/weird-plant-shop/plant-tags.webp" width="700" height="788" alt="흑백 식물 태그와 브랜드 인쇄물" loading="lazy" decoding="async">
+        <img src="assets/projects/weird-plant-shop/booklet.webp" width="700" height="788" alt="손으로 들어 펼친 브랜드 북" loading="lazy" decoding="async">
+      </div>
+      <img src="assets/projects/weird-plant-shop/poster-wall-small.webp"
+        srcset="assets/projects/weird-plant-shop/poster-wall-small.webp 1400w, assets/projects/weird-plant-shop/poster-wall.webp 2800w"
+        sizes="(min-width: 1440px) 1400px, (max-width: 767px) calc(100vw - 16px), calc(100vw - 40px)" width="1400" height="787" alt="흑백 이미지와 빨간 그래픽을 반복한 포스터 벽" loading="lazy" decoding="async">
+    </section>
+  </article>
+</template>
+
+<nav lang="en" class="project-pager">
   <a class="pager-btn pager-prev" id="pager-prev">← Previous</a>
   <a class="pager-btn pager-next" id="pager-next">Next →</a>
 </nav>
 
-<footer class="site-footer">
+<footer lang="en" class="site-footer">
   <p>© 2026 OHO STUDIO</p>
   <p>ALL RIGHTS RESERVED.</p>
 </footer>
 
 <script src="cursor.js?v=20260811-2"></script>
-<script src="projects-data.js?v=20261124-1"></script>
-<script src="project.js?v=20261124-1"></script>
+<script src="projects-data.js?v=20261209-1"></script>
+<script src="project.js?v=20261209-1"></script>
 </body>
 </html>

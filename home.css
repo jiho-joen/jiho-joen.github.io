@@ -20,7 +20,6 @@ body {
   height: 100vh;
   background: var(--bg);
   color: var(--text);
-  font-family: "Asta Sans", "Gothic A1", sans-serif;
   padding: calc(var(--nav-height) + 8px) 20px 24px;
 }
 
@@ -84,36 +83,20 @@ body {
   cursor: pointer;
 }
 
-/* ---------- Works (left) ---------- */
-.works-visual {
-  width: clamp(336px, 43.2vw, 626px);
-  height: auto;
-  display: block;
-  transform-origin: center;
-  transition: transform 0.25s ease-out;
-}
-
-/* ---------- About (right) ---------- */
+.works-visual,
 .about-visual {
-  width: clamp(312px, 39vw, 562px);
+  width: min(clamp(336px, 43.2vw, 626px), calc(100vw - 32px));
   height: auto;
   display: block;
   transform-origin: center;
   transition: transform 0.25s ease-out;
 }
 
-/* Cap hero image width by available viewport height (aspect-ratio-aware)
-   so the hero never grows taller than the space left after nav/footer,
-   which would otherwise push or overlap them. Budget: nav (var(--nav-height) + 8px)
-   + bottom padding (24px) + footer max height (~88px) + buffer. Scoped to the
-   non-scrolling desktop/tablet layout; mobile scrolls, so it doesn't need this. */
+/* Use the taller About artwork to fit both images above the footer. */
 @media (min-width: 768px) {
-  .works-visual {
-    width: min(clamp(336px, 43.2vw, 626px), calc((100vh - 208px) * 1.1023));
-  }
-
+  .works-visual,
   .about-visual {
-    width: min(clamp(312px, 39vw, 562px), calc((100vh - 208px) * 0.8797));
+    width: min(clamp(336px, 43.2vw, 626px), calc((100vh - 208px) * 0.8797));
   }
 }
 
@@ -135,6 +118,10 @@ body {
   font-size: clamp(16px, 3vh, 28px);
   font-weight: 700;
   line-height: 1.4;
+}
+
+.info-block p:lang(en) {
+  font-weight: var(--english-emphasis-weight);
 }
 
 .mobile-copyright {

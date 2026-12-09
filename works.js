@@ -17,7 +17,7 @@ function renderCards() {
     card.href = `project.html?id=${project.id}`;
     card.dataset.categories = project.categories.join(",");
 
-    const tags = project.categories.map((cat) => `<span class="card-tag">${cat}</span>`).join("");
+    const tags = project.categories.map((cat) => `<span lang="en" class="card-tag">${cat}</span>`).join("");
 
     card.innerHTML = `
       <div class="card-image-wrap ratio-${project.ratio}">
@@ -25,7 +25,7 @@ function renderCards() {
       </div>
       <div class="card-info">
         <p class="card-title-kr">${project.titleKr}</p>
-        <p class="card-title-en">${project.titleEn}</p>
+        <p lang="en" class="card-title-en">${project.titleEn}</p>
         <p class="card-year">${project.year}</p>
         <div class="card-tags">
           ${tags}

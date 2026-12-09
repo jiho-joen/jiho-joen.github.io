@@ -14,7 +14,6 @@ html, body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: "Asta Sans", "Gothic A1", sans-serif;
 }
 
 a {
@@ -45,7 +44,7 @@ a {
 }
 
 .nav-link.active {
-  font-weight: 700;
+  font-weight: var(--english-emphasis-weight);
 }
 
 .nav-link:hover,
@@ -103,6 +102,10 @@ a {
   color: var(--accent);
 }
 
+.accent:lang(en) {
+  font-weight: var(--english-emphasis-weight);
+}
+
 .accent sup {
   font-size: 0.7em;
 }
@@ -126,7 +129,7 @@ a {
 
 .skills-col h3 {
   font-size: 15px;
-  font-weight: 700;
+  font-weight: var(--english-emphasis-weight);
   margin: 0 0 12px;
 }
 
@@ -170,9 +173,8 @@ a {
 .contact-row a {
   display: inline-block;
   font-size: 15px;
-  font-weight: 700;
+  font-weight: var(--english-emphasis-weight);
   text-decoration: none;
-  letter-spacing: 0.02em;
 }
 
 .contact-row a:hover {
@@ -217,10 +219,8 @@ a {
 
 .works-visual,
 .about-visual {
-  width: auto;
+  width: 66%;
   height: auto;
-  max-width: 73%;
-  max-height: 100%;
   display: block;
   transform-origin: center;
   transition: transform 0.25s ease-out;
@@ -288,7 +288,7 @@ a {
 
   .mobile-contact h3 {
     font-size: 16px;
-    font-weight: 700;
+    font-weight: var(--english-emphasis-weight);
     margin: 0 0 12px;
   }
 

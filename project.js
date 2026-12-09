@@ -3,18 +3,25 @@ const currentId = Number(params.get("id")) || PROJECTS[0].id;
 const index = PROJECTS.findIndex((p) => p.id === currentId);
 const project = PROJECTS[index] || PROJECTS[0];
 
-document.getElementById("project-title-kr").textContent = project.titleKr;
-document.getElementById("project-title-en").textContent = project.titleEn;
-document.getElementById("project-category").textContent = project.category;
-document.getElementById("project-year").textContent = project.year;
-document.getElementById("project-summary").textContent = project.summary;
-document.getElementById("project-desc").textContent = project.body;
-document.getElementById("project-image-wrap").className =
-  `project-image-wrap ratio-${project.ratio}`;
+if (project.id === 3) {
+  const detail = document.getElementById("project-detail");
+  const template = document.getElementById("weird-plant-shop-template");
+  detail.classList.add("project-detail-plant");
+  detail.replaceChildren(template.content.cloneNode(true));
+} else {
+  document.getElementById("project-title-kr").textContent = project.titleKr;
+  document.getElementById("project-title-en").textContent = project.titleEn;
+  document.getElementById("project-category").textContent = project.category;
+  document.getElementById("project-year").textContent = project.year;
+  document.getElementById("project-summary").textContent = project.summary;
+  document.getElementById("project-desc").textContent = project.body;
+  document.getElementById("project-image-wrap").className =
+    `project-image-wrap ratio-${project.ratio}`;
 
-const projectImage = document.getElementById("project-image");
-projectImage.src = project.thumbnail || thumbUrl(project);
-projectImage.alt = project.titleEn;
+  const projectImage = document.getElementById("project-image");
+  projectImage.src = project.thumbnail || thumbUrl(project);
+  projectImage.alt = project.titleEn;
+}
 
 const prevProject = PROJECTS[(index - 1 + PROJECTS.length) % PROJECTS.length];
 const nextProject = PROJECTS[(index + 1) % PROJECTS.length];
