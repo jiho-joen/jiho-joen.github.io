@@ -64,6 +64,13 @@ if (project.id === 3) {
         grid.append(image);
       });
       projectImage.parentElement.after(section);
+      if (project.concept) {
+        const heading = document.createElement("h2");
+        heading.className = "project-concept";
+        heading.lang = "en";
+        heading.textContent = project.concept;
+        section.before(heading, document.getElementById("project-desc"));
+      }
     }
   }
 }
