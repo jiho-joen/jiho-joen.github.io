@@ -354,7 +354,7 @@ function mountProjectBook(viewer, book, fallback) {
 
   load(1).then(() => {
     viewer.hidden = false;
-    fallback.hidden = true;
+    if (fallback) fallback.hidden = true;
     resize();
     const observer = new ResizeObserver(() => {
       if (viewer.clientWidth !== width) resize();

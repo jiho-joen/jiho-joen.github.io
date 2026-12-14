@@ -24,8 +24,35 @@ if (project.id === 3) {
     `project-image-wrap ratio-${project.ratio}`;
 
   const projectImage = document.getElementById("project-image");
-  projectImage.src = project.thumbnail || thumbUrl(project);
-  projectImage.alt = project.titleEn;
+  if (project.posters) {
+    const gallery = projectImage.parentElement;
+    gallery.className = "project-posters";
+    gallery.replaceChildren(...project.posters.map((alt, i) => {
+      const image = new Image(1920, 1080);
+      image.alt = alt;
+      image.src = `assets/projects/grandfather/poster-${i + 1}.webp`;
+      return image;
+    }));
+    const process = document.createElement("section");
+    process.className = "project-process";
+    process.innerHTML = `<h2>무드보드와 러프 시안</h2>
+      <p>초록 들판과 시골길의 색감, 손글씨의 질감을 무드보드에 모았습니다. 자동차와 두 인물을 소재로 러프 시안을 그린 뒤, 구도와 제목의 위치를 비교하며 포스터를 완성했습니다.</p>
+      <div></div>`;
+    for (let n = 5; n <= 20; n++) {
+      const image = new Image(640, 360);
+      image.loading = "lazy";
+      image.src = `assets/projects/grandfather/process/${String(n).padStart(2, "0")}.jpg`;
+      image.alt = n <= 9 ? `무드보드 ${n - 4}` : n === 10 ? "제목 레터링 시안" : `포스터 러프 시안 ${n - 10}`;
+      process.querySelector("div").append(image);
+    }
+    gallery.after(process);
+    const heading = document.createElement("h2");
+    heading.textContent = "팜플렛 미리보기";
+    document.getElementById("project-book").prepend(heading);
+  } else {
+    projectImage.src = project.thumbnail || thumbUrl(project);
+    projectImage.alt = project.titleEn;
+  }
 }
 
 const prevProject = PROJECTS[(index - 1 + PROJECTS.length) % PROJECTS.length];
@@ -78,11 +105,11 @@ mobilePager.addEventListener("change", renderPagerLabels);
 
 if (project.book) {
   const viewer = document.createElement("script");
-  viewer.src = "project-book.js?v=20261209-1";
+  viewer.src = "project-book.js?v=20261214-1";
   viewer.onload = () => mountProjectBook(
     document.getElementById("project-book"),
     project.book,
-    document.getElementById("project-image-wrap")
+    project.posters ? null : document.getElementById("project-image-wrap")
   );
   document.head.append(viewer);
 }

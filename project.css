@@ -84,6 +84,36 @@ body {
   display: none;
 }
 
+.project-posters {
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.project-posters img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.project-process > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 10px;
+  max-width: 1040px;
+}
+
+@media (max-width: 767px) {
+  .project-process > div { grid-template-columns: repeat(2, 1fr); }
+}
+
+.project-process img { width: 100%; height: auto; }
+.project-process p { font-size: 15px; line-height: 1.7; margin: 0 0 20px; word-break: keep-all; }
+.project-process h2,
+.project-book h2 {
+  margin: 40px 0 16px;
+  font-size: 18px;
+}
+
 .project-image-wrap {
   width: 100%;
   overflow: hidden;
