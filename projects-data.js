@@ -74,6 +74,14 @@ const PROJECTS = [
     descriptionEn: "For Science Day, I imagined a NASA Korea kit that invites children to become astronauts in training and set off for the Moon. To capture the excitement of packing for a trip, I designed a suitcase covered in graphics that look like stickers a child placed by hand. Inside the lid, Earth and the Moon pop out against a starry blue sky. Children can write their names on an astronaut ID card and unpack a notebook and snacks from a box illustrated with a spacecraft control panel.",
     slideSizes: { 1: [2800, 1867], 6: [2427, 1365], 7: [2800, 1834], 9: [2800, 1941] },
     slides: ["NASA 여행 가방과 지구·달 캐릭터, 간식", "과학의 날 기념 키트의 기획 배경과 대상", "가방 내부 그래픽과 패키지 전개도", "스티커로 꾸민 가방과 구성품 디자인", "가방을 든 어린이 합성 이미지와 펼친 키트", "예비 우주비행사증, 안내서, 수첩, 인형과 간식 등 전체 구성품", "손잡이를 든 여행 가방 정면", "뚜껑 안쪽의 입체 캐릭터와 안내서", "조종판 그래픽과 수납 구조가 보이는 가방 내부"] },
+  { id: 20, titleKr: "LG생활건강 ‘시리우스윌’ 패키지 리디자인", titleEn: "LG H&H Sirius Will Packaging Redesign", year: "2023.03–2023.05",
+    categories: ["Packaging", "Identity", "Illustration"], ratio: "square", thumbnail: "assets/projects/sirius/thumb.webp",
+    summary: "LG생활건강의 반려견 사료 ‘시리우스윌’의 기존 패키지를 분석하고, 보호자가 반려견의 나이에 맞는 제품을 한눈에 고를 수 있도록 패키지를 다시 디자인했습니다.",
+    body: "강아지를 처음 품에 안은 날부터 함께 늙어 가는 저녁까지, 반려견과 보호자가 나누는 시간을 세 장면으로 그렸습니다. 퍼피용은 분홍색, 성견용은 주황색, 노견용은 연보라색으로 구분하고, 두 가지 상자 형태에 같은 로고와 연령 표지를 적용했습니다. 팀 프로젝트로 기여도는 50%이며, 메인 캐릭터 디자인은 담당 범위에서 제외됩니다.",
+    descriptionEn: "We redesigned the packaging for LG H&H’s Sirius Will dog food to help owners choose a formula for their dog’s age at a glance. Three illustrations follow a dog and its owner from their first embrace to a quiet evening in old age. Pink identifies the puppy formula, orange the adult formula, and lavender the senior formula. The same logo and age labels appear on both the handled carton and the rectangular box. My contribution to this team project was 50%, excluding the main character design.",
+    slideSizes: { 1: [2800, 1895] },
+    slides: ["시리우스윌 퍼피용, 성견용, 노견용 패키지", "기존 제품과 브랜드 분석", "시리우스별에서 온 반려견과 디자인 콘셉트", "기존 패키지와 리디자인 비교, 연령별 전개도", "사각형과 손잡이형 패키지 목업"],
+    viewerUrl: "https://jiho-joen.github.io/will-dogfood-viewer/" },
 ];
 
 PROJECTS.forEach((p) => {

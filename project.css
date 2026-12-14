@@ -460,3 +460,10 @@ body {
   font-variant-numeric: tabular-nums;
   pointer-events: none;
 }
+
+.project-viewer {
+  display: block;
+  width: 100%;
+  height: clamp(540px, 78svh, 960px);
+  border: 0;
+}

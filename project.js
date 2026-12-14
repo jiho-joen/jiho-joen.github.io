@@ -165,6 +165,14 @@ if (project.id === 3) {
       }
       image.src = folder + (i + 1) + ".webp";
     });
+    if (project.viewerUrl) {
+      const viewer = document.createElement("iframe");
+      viewer.className = "project-viewer";
+      viewer.title = project.titleKr + " 3D 뷰어";
+      viewer.loading = "lazy";
+      viewer.src = project.viewerUrl;
+      gallery.append(viewer);
+    }
     projectImage.parentElement.after(gallery);
   } else if (project.posters) {
     const gallery = projectImage.parentElement;

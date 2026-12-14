@@ -333,3 +333,8 @@ body {
   }
 }
 .card-image[src$="endangered-love/1.jpg"] { object-fit: contain; background: white; }
+
+.card-image[src="assets/projects/sirius/thumb.webp"] {
+  object-fit: contain;
+  background: #ffebe2;
+}
