@@ -17,11 +17,43 @@ if (project.id === 3) {
     return item;
   });
   document.getElementById("project-category").replaceChildren(...categories);
-  document.getElementById("project-year").textContent = project.year;
-  document.getElementById("project-summary").textContent = project.summary;
-  document.getElementById("project-desc").textContent = project.body;
-  document.getElementById("project-image-wrap").className =
-    `project-image-wrap ratio-${project.ratio}`;
+  const intro = document.createElement("div");
+  intro.className = "project-intro";
+  if (project.concept) {
+    const heading = document.createElement("h2");
+    heading.className = "project-concept";
+    heading.lang = "en";
+    heading.textContent = project.concept;
+    intro.append(heading);
+  }
+  const descriptions = {
+    ko: [project.summary, project.body].filter(Boolean).join(" "),
+    en: project.descriptionEn
+  };
+  if (!descriptions.ko && !descriptions.en) intro.classList.add("info-only");
+  for (const lang of ["ko", "en"]) {
+    const column = document.createElement("div");
+    column.lang = lang;
+    if (descriptions[lang]) {
+      const copy = document.createElement("p");
+      copy.textContent = descriptions[lang];
+      column.append(copy);
+    }
+    const info = document.createElement("p");
+    info.className = "project-info";
+    const labels = lang === "ko" ? ["작업범위", "의뢰", "제작시기"] :
+      ["Scope of work", "Commission", "Production period"];
+    const scope = document.createElement("span");
+    scope.lang = "en";
+    scope.textContent = project.categories.join(", ");
+    info.append(labels[0] + ": ", scope, document.createElement("br"));
+    if (project.commission) {
+      info.append(labels[1] + ": " + project.commission[lang], document.createElement("br"));
+    }
+    info.append(labels[2] + ": " + project.year);
+    column.append(info);
+    intro.append(column);
+  }
 
   const projectImage = document.getElementById("project-image");
   if (project.id === 7) {
@@ -40,7 +72,6 @@ if (project.id === 3) {
     const process = document.createElement("section");
     process.className = "project-process";
     process.innerHTML = `<h2>무드보드와 러프 시안</h2>
-      <p>초록 들판과 시골길의 색감, 손글씨의 질감을 무드보드에 모았습니다. 자동차와 두 인물을 소재로 러프 시안을 그린 뒤, 구도와 제목의 위치를 비교하며 포스터를 완성했습니다.</p>
       <div></div>`;
     for (let n = 5; n <= 20; n++) {
       const image = new Image(640, 360);
@@ -54,6 +85,7 @@ if (project.id === 3) {
     heading.textContent = "팜플렛 미리보기";
     document.getElementById("project-book").prepend(heading);
   } else {
+    projectImage.fetchPriority = "high";
     projectImage.src = project.result || project.thumbnail || thumbUrl(project);
     projectImage.alt = project.result ? project.titleKr + " 최종 포스터 목업" : project.titleEn;
     if (project.variations) {
@@ -80,15 +112,11 @@ if (project.id === 3) {
         grid.append(image);
       });
       projectImage.parentElement.after(section);
-      if (project.concept) {
-        const heading = document.createElement("h2");
-        heading.className = "project-concept";
-        heading.lang = "en";
-        heading.textContent = project.concept;
-        section.before(heading, document.getElementById("project-desc"));
-      }
     }
   }
+  const wrap = document.getElementById("project-image-wrap");
+  const hero = wrap.querySelector(".love-pair, .project-posters > img") || wrap;
+  hero.after(intro);
 }
 
 const prevProject = PROJECTS[(index - 1 + PROJECTS.length) % PROJECTS.length];
@@ -145,7 +173,7 @@ if (project.book) {
   viewer.onload = () => mountProjectBook(
     document.getElementById("project-book"),
     project.book,
-    project.posters ? null : document.getElementById("project-image-wrap")
+    null
   );
   document.head.append(viewer);
 }
