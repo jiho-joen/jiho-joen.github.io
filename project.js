@@ -60,6 +60,36 @@ if (project.id === 3) {
     const gallery = projectImage.parentElement;
     gallery.className = "love-gallery";
     gallery.replaceChildren(document.getElementById("love-template").content.cloneNode(true));
+  } else if (project.id === 17) {
+    const folder = "assets/projects/winter-tennis";
+    const captions = [
+      "얼음 질감의 속표지", "세워 놓은 책", "반투명 표지와 노란 제본실",
+      "표지 옆면", "얼어죽어도 테니스 타이틀 레터링", "만화 형식의 내지",
+      "눈사람 그림", "삽화가 있는 펼침면", "제설 도구 도해",
+      "창가의 커피잔", "테니스 코트에서 벌이는 눈싸움", "테니스공 단추를 단 눈사람",
+      "테니스 코트로 끝나는 마지막 펼침면"
+    ];
+    projectImage.fetchPriority = "high";
+    projectImage.src = folder + "/4.webp";
+    projectImage.alt = captions[4];
+
+    const gallery = document.createElement("div");
+    gallery.className = "winter-photos";
+    const rows = [[2], [3, 4], [9, 5], [6, 8], [0], [1], [7], [10], [11], [12]];
+    for (const row of rows) {
+      const group = document.createElement("div");
+      if (row.length === 2) group.className = "plant-pair";
+      for (const number of row) {
+        const image = new Image(1600, 900);
+        image.className = "project-image";
+        image.alt = captions[number];
+        image.loading = "lazy";
+        image.src = folder + "/" + number + ".webp";
+        group.append(image);
+      }
+      gallery.append(group);
+    }
+    document.getElementById("project-book").after(gallery);
   } else if (project.posters) {
     const gallery = projectImage.parentElement;
     gallery.className = "project-posters";
