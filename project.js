@@ -156,8 +156,7 @@ if (project.id === 3) {
     project.slides.forEach((alt, i) => {
       const image = i === 0 ? projectImage : new Image();
       image.className = "project-image";
-      image.width = 2800;
-      image.height = 1575;
+      [image.width, image.height] = project.slideSizes?.[i + 1] || [2800, 1575];
       image.alt = alt;
       if (i === 0) image.fetchPriority = "high";
       else {

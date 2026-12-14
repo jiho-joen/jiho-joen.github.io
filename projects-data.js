@@ -67,6 +67,13 @@ const PROJECTS = [
     body: "한 장의 사진을 보고 글을 읽은 뒤 다시 사진으로 돌아오면, 처음에는 지나쳤던 장면이 눈에 들어옵니다. 앞뒤로 똑같이 읽히는 ‘사이이사’라는 이름에서 사진과 글을 오가는 독자의 움직임을 떠올렸습니다. 두 개의 ‘이’를 중심으로 양쪽에 ‘사’를 배치하고, 굵은 획과 둥근 점을 반복해 작은 프로필 이미지에서도 이름의 리듬이 드러나도록 했습니다.",
     descriptionEn: "I designed the visual identity for SAISA, an Instagram magazine that archives photographs alongside stories by amateur photographers. Reading the story behind a photograph can draw your eye to something you missed on the first look. The Korean name 사이이사 reads the same in both directions, echoing that journey from image to text and back. In the wordmark, two central 이 syllables are flanked by 사 on either side. Bold strokes and repeating dots keep the rhythm of the name visible even at the scale of a profile icon.",
     slides: ["검은 배경의 사이이사 로고", "로고 설계 그리드", "흰색과 검은색 배경의 로고", "인스타그램 프로필과 피드 적용 예시", "한영 서체와 모바일 게시물", "흑백 명함에 형압으로 표현한 로고"] },
+  { id: 19, titleKr: "NASA 어린이 우주여행 키트", titleEn: "NASA Space Travel Kit for Kids", year: 2023,
+    categories: ["Graphic", "Illustration", "Packaging"], ratio: "square", thumbnail: "assets/projects/nasa/thumb.webp",
+    summary: "과학의 날을 맞아 어린이가 예비 우주비행사가 되어 달로 떠나는 상상을 할 수 있도록 가상의 NASA 코리아 패키지를 디자인했습니다.",
+    body: "여행을 앞두고 짐을 꾸리는 설렘을 담아, 손잡이가 달린 가방에 아이가 직접 붙인 듯한 스티커를 그려 넣었습니다. 가방을 열면 푸른 별하늘 위로 지구와 달 캐릭터가 입체적으로 솟아올라 어린이를 맞이합니다. 예비 우주비행사증에 이름을 적고, 조종판을 그려 넣은 상자에서 수첩과 간식을 꺼내며 나만의 우주여행을 시작합니다.",
+    descriptionEn: "For Science Day, I imagined a NASA Korea kit that invites children to become astronauts in training and set off for the Moon. To capture the excitement of packing for a trip, I designed a suitcase covered in graphics that look like stickers a child placed by hand. Inside the lid, Earth and the Moon pop out against a starry blue sky. Children can write their names on an astronaut ID card and unpack a notebook and snacks from a box illustrated with a spacecraft control panel.",
+    slideSizes: { 1: [2800, 1867], 6: [2427, 1365], 7: [2800, 1834], 9: [2800, 1941] },
+    slides: ["NASA 여행 가방과 지구·달 캐릭터, 간식", "과학의 날 기념 키트의 기획 배경과 대상", "가방 내부 그래픽과 패키지 전개도", "스티커로 꾸민 가방과 구성품 디자인", "가방을 든 어린이 합성 이미지와 펼친 키트", "예비 우주비행사증, 안내서, 수첩, 인형과 간식 등 전체 구성품", "손잡이를 든 여행 가방 정면", "뚜껑 안쪽의 입체 캐릭터와 안내서", "조종판 그래픽과 수납 구조가 보이는 가방 내부"] },
 ];
 
 PROJECTS.forEach((p) => {
