@@ -75,20 +75,51 @@ if (project.id === 3) {
 
     const gallery = document.createElement("div");
     gallery.className = "winter-photos";
-    const rows = [[2], [3, 4], [9, 5], [6, 8], [0], [1], [7], [10], [11], [12]];
-    for (const row of rows) {
-      const group = document.createElement("div");
-      if (row.length === 2) group.className = "plant-pair";
-      for (const number of row) {
-        const image = new Image(1600, 900);
-        image.className = "project-image";
-        image.alt = captions[number];
-        image.loading = "lazy";
-        image.src = folder + "/" + number + ".webp";
-        group.append(image);
-      }
-      gallery.append(group);
+    function photo(number) {
+      const image = new Image(1600, 900);
+      image.className = "project-image";
+      image.alt = captions[number];
+      image.loading = "lazy";
+      image.src = folder + "/" + number + ".webp";
+      return image;
     }
+
+    const slider = document.createElement("section");
+    slider.className = "winter-slider";
+    slider.setAttribute("aria-label", "얼어죽어도 테니스 상세 사진");
+    slider.innerHTML = `
+      <div class="winter-track" tabindex="0" role="group" aria-label="사진 슬라이드"></div>
+      <button type="button" aria-label="이전 사진">←</button>
+      <button type="button" aria-label="다음 사진">→</button>
+      <output aria-live="polite"></output>`;
+    const track = slider.querySelector(".winter-track");
+    const [prev, next] = slider.querySelectorAll("button");
+    const counter = slider.querySelector("output");
+    const slides = [3, 4, 9, 5, 6, 8];
+    track.append(...slides.map(photo));
+    let current = 0;
+    function updatePosition(index) {
+      current = index;
+      counter.textContent = (current + 1) + " / " + slides.length;
+      prev.disabled = current === 0;
+      next.disabled = current === slides.length - 1;
+    }
+    function move(step) {
+      track.scrollTo({ left: (current + step) * track.clientWidth });
+    }
+    prev.onclick = () => move(-1);
+    next.onclick = () => move(1);
+    slider.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      event.preventDefault();
+      move(event.key === "ArrowLeft" ? -1 : 1);
+    });
+    track.addEventListener("scroll", () => {
+      const index = Math.round(track.scrollLeft / track.clientWidth);
+      if (index !== current && index >= 0 && index < slides.length) updatePosition(index);
+    });
+    updatePosition(0);
+    gallery.append(photo(2), slider, ...[0, 1, 7, 10, 11, 12].map(photo));
     document.getElementById("project-book").after(gallery);
   } else if (project.slides) {
     const gallery = document.createElement("div");

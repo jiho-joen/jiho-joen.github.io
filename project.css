@@ -400,3 +400,63 @@ body {
 .love-gallery img, .love-gallery svg { width: 100%; height: auto; display: block; }
 .love-gallery img { aspect-ratio: 4 / 5; object-fit: contain; }
 .love-gallery svg { margin-bottom: 1vw; }
+
+.winter-slider {
+  position: relative;
+}
+
+.winter-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.winter-track::-webkit-scrollbar {
+  display: none;
+}
+
+.winter-track img {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .winter-track { scroll-behavior: smooth; }
+}
+
+.winter-slider :is(button, output) {
+  position: absolute;
+  background: rgb(0 0 0 / 65%);
+  color: white;
+  font: inherit;
+  border: 1px solid rgb(255 255 255 / 45%);
+}
+
+.winter-slider button {
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 22px;
+  padding: 0;
+}
+
+.winter-slider button:first-of-type { left: 2%; }
+.winter-slider button:last-of-type { right: 2%; }
+.winter-slider button:disabled { opacity: 0.32; }
+.winter-slider button:enabled:hover { background: black; }
+
+.winter-slider output {
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 4%;
+  font-size: 13px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  pointer-events: none;
+}
