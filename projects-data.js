@@ -22,8 +22,8 @@ const PROJECTS = [
     summary: "", body: "" },
   { id: 6, titleKr: "일하는 것을 멈추지 마", titleEn: "Keep working.", year: 2026, categories: ["Lettering"], ratio: "square", thumbnail: "assets/works/6_thumb.webp",
     summary: "", body: "" },
-  { id: 7, titleKr: "멸종,위기,사랑(팬아트)", titleEn: "Endangered Love(Fan Art)", year: 2026, categories: ["Lettering", "Editorial"], ratio: "square", thumbnail: "assets/works/7_thumb.webp",
-    summary: "", body: "" },
+  { id: 7, titleKr: "멸종,위기,사랑(팬아트)", titleEn: "Endangered Love(Fan Art)", year: 2026, categories: ["Lettering", "Editorial"], ratio: "square", thumbnail: "assets/projects/endangered-love/1.jpg",
+    summary: "〈멸종위기사랑〉 레터링 개인 작업입니다.", body: "" },
   { id: 8, titleKr: "바지락", titleEn: "Bajirak' is also a 'rak'", year: 2026, categories: ["Lettering"], ratio: "portrait", thumbnail: "assets/projects/bajirak/blue.jpg",
     variations: [
       { src: "assets/projects/bajirak/diagonal.jpg", alt: "바지락 흑백 레터링 대각선 배열" },

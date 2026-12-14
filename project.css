@@ -435,3 +435,14 @@ body {
   }
 
 }
+
+.love-gallery, .love-pair, .love-strip {
+  display: grid;
+  gap: clamp(4px, 1vw, 16px);
+}
+.love-gallery { grid-template-columns: minmax(0, 1fr); }
+.love-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.love-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.love-gallery img, .love-gallery svg { width: 100%; height: auto; display: block; }
+.love-gallery img { aspect-ratio: 4 / 5; object-fit: contain; }
+.love-gallery svg { max-width: 760px; justify-self: center; }

@@ -24,7 +24,11 @@ if (project.id === 3) {
     `project-image-wrap ratio-${project.ratio}`;
 
   const projectImage = document.getElementById("project-image");
-  if (project.posters) {
+  if (project.id === 7) {
+    const gallery = projectImage.parentElement;
+    gallery.className = "love-gallery";
+    gallery.replaceChildren(document.getElementById("love-template").content.cloneNode(true));
+  } else if (project.posters) {
     const gallery = projectImage.parentElement;
     gallery.className = "project-posters";
     gallery.replaceChildren(...project.posters.map((alt, i) => {

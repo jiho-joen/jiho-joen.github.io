@@ -332,3 +332,4 @@ body {
     font-size: 11px;
   }
 }
+.card-image[src$="endangered-love/1.jpg"] { object-fit: contain; background: white; }
