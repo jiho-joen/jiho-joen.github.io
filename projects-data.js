@@ -60,6 +60,13 @@ const PROJECTS = [
   { id: 17, titleKr: "얼어죽어도 테니스", titleEn: "A Zine About Winter Tennis", year: 2024, categories: ["Graphic", "Lettering", "Editorial"], ratio: "square", thumbnail: "assets/works/17_tennis_of_winter_thumb.png",
     book: { folder: "assets/works/tennis-of-winter-hd", count: 48, widthMm: 105, heightMm: 160, pixelsPerMm: 15.2 },
     summary: "", body: "" },
+  { id: 18, titleKr: "사이이사 매거진", titleEn: "SAISA Magazine", year: "2024–2025",
+    categories: ["Identity", "Lettering"], ratio: "square", thumbnail: "assets/projects/saiisa/thumb.webp",
+    concept: "사진에 담긴 이야기, 이야기에 담긴 사진", conceptLang: "ko",
+    summary: "아마추어 사진가들의 사진과 글을 한 편씩 모으는 인스타그램 매거진 ‘사이이사’의 브랜드 아이덴티티를 디자인했습니다.",
+    body: "한 장의 사진을 보고 글을 읽은 뒤 다시 사진으로 돌아오면, 처음에는 지나쳤던 장면이 눈에 들어옵니다. 앞뒤로 똑같이 읽히는 ‘사이이사’라는 이름에서 사진과 글을 오가는 독자의 움직임을 떠올렸습니다. 두 개의 ‘이’를 중심으로 양쪽에 ‘사’를 배치하고, 굵은 획과 둥근 점을 반복해 작은 프로필 이미지에서도 이름의 리듬이 드러나도록 했습니다.",
+    descriptionEn: "I designed the visual identity for SAISA, an Instagram magazine that archives photographs alongside stories by amateur photographers. Reading the story behind a photograph can draw your eye to something you missed on the first look. The Korean name 사이이사 reads the same in both directions, echoing that journey from image to text and back. In the wordmark, two central 이 syllables are flanked by 사 on either side. Bold strokes and repeating dots keep the rhythm of the name visible even at the scale of a profile icon.",
+    slides: ["검은 배경의 사이이사 로고", "로고 설계 그리드", "흰색과 검은색 배경의 로고", "인스타그램 프로필과 피드 적용 예시", "한영 서체와 모바일 게시물", "흑백 명함에 형압으로 표현한 로고"] },
 ];
 
 PROJECTS.forEach((p) => {

@@ -22,7 +22,7 @@ if (project.id === 3) {
   if (project.concept) {
     const heading = document.createElement("h2");
     heading.className = "project-concept";
-    heading.lang = "en";
+    heading.lang = project.conceptLang || "en";
     heading.textContent = project.concept;
     intro.append(heading);
   }
@@ -90,6 +90,23 @@ if (project.id === 3) {
       gallery.append(group);
     }
     document.getElementById("project-book").after(gallery);
+  } else if (project.slides) {
+    const gallery = document.createElement("div");
+    const folder = project.thumbnail.slice(0, project.thumbnail.lastIndexOf("/") + 1);
+    project.slides.forEach((alt, i) => {
+      const image = i === 0 ? projectImage : new Image();
+      image.className = "project-image";
+      image.width = 2800;
+      image.height = 1575;
+      image.alt = alt;
+      if (i === 0) image.fetchPriority = "high";
+      else {
+        image.loading = "lazy";
+        gallery.append(image);
+      }
+      image.src = folder + (i + 1) + ".webp";
+    });
+    projectImage.parentElement.after(gallery);
   } else if (project.posters) {
     const gallery = projectImage.parentElement;
     gallery.className = "project-posters";
