@@ -467,3 +467,18 @@ body {
   height: clamp(540px, 78svh, 960px);
   border: 0;
 }
+
+.applebook-preview {
+  max-width: min(960px, 75svh);
+  margin-inline: auto;
+  aspect-ratio: 8 / 9;
+}
+
+.applebook-results {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 767px) {
+  .applebook-results { grid-template-columns: 1fr; }
+}

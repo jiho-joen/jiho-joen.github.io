@@ -85,6 +85,34 @@ if (project.id === 3) {
       gallery.append(image);
     }
     projectImage.parentElement.after(gallery);
+  } else if (project.id === 2) {
+    projectImage.fetchPriority = "high";
+    projectImage.src = project.thumbnail;
+    projectImage.alt = project.titleKr;
+    const gallery = document.createElement("div");
+    const results = document.createElement("div");
+    results.className = "applebook-results";
+    const items = [
+      [30, "기획 배경과 디자인 콘셉트"],
+      [31, "책의 구성과 펼침면"],
+      [32, "내지 일러스트레이션"],
+      [33, "인터뷰 페이지의 컬러 필터"],
+      [9, "빨간 필터가 움직이며 인터뷰 답변을 드러내는 모습"],
+      [34, "애플북 패키지"],
+      [6, "월경용품 일러스트레이션"],
+      [7, "여성과 남성의 생식기 도해"],
+      [8, "여성의 내음부와 외음부 도해"]
+    ];
+    for (const [id, description] of items) {
+      const image = new Image();
+      image.loading = "lazy";
+      image.className = id === 9 ? "project-image applebook-preview" : "project-image";
+      image.alt = "애플북 " + description;
+      image.src = "assets/projects/applebook/" + id + (id === 9 ? ".gif" : ".webp");
+      (id < 9 ? results : gallery).append(image);
+    }
+    gallery.append(results);
+    projectImage.parentElement.after(gallery);
   } else if (project.id === 7) {
     const gallery = projectImage.parentElement;
     gallery.className = "love-gallery";
