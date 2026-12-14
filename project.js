@@ -56,7 +56,36 @@ if (project.id === 3) {
   }
 
   const projectImage = document.getElementById("project-image");
-  if (project.id === 7) {
+  if (project.id === 1) {
+    const folder = "assets/projects/siksik/";
+    projectImage.fetchPriority = "high";
+    projectImage.width = 2800;
+    projectImage.height = 1940;
+    projectImage.alt = "푸른 하늘에 펼쳐진 식식한 식구들 노란 깃발";
+    projectImage.src = folder + "flag.webp";
+
+    const gallery = document.createElement("div");
+    const media = [
+      ["12.webp", 2800, 1575, "식식 프로젝트 개요와 인터뷰 사진"],
+      ["14.webp", 2800, 1575, "식식의 로고와 색상, 슬로건"],
+      ["15.webp", 2800, 1575, "웹사이트 구조와 주요 화면"],
+      ["web-1.webp", 926, 603, "바바라의 인터뷰 인용문을 담은 웹페이지 목업"],
+      ["web-2.webp", 1575, 1230, "바바라의 소개와 사진 콜라주를 담은 웹페이지 목업"],
+      ["web-3.webp", 2800, 2188, "고백접시 돌리기 웹페이지 목업"],
+      ["poster.webp", 2800, 1940, "식식 정보디자인과 그래픽 포스터 옥외 목업"],
+      ["preview-1.gif", 1280, 798, "인터뷰를 탐색하는 웹 인터랙션 미리보기"],
+      ["preview-2.gif", 1280, 868, "고백접시 돌리기 웹 인터랙션 미리보기"]
+    ];
+    for (const [file, width, height, alt] of media) {
+      const image = new Image(width, height);
+      image.className = "project-image";
+      image.alt = alt;
+      image.loading = "lazy";
+      image.src = folder + file;
+      gallery.append(image);
+    }
+    projectImage.parentElement.after(gallery);
+  } else if (project.id === 7) {
     const gallery = projectImage.parentElement;
     gallery.className = "love-gallery";
     gallery.replaceChildren(document.getElementById("love-template").content.cloneNode(true));

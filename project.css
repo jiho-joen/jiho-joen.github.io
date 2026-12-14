@@ -403,6 +403,7 @@ body {
 
 .winter-slider {
   position: relative;
+  isolation: isolate;
 }
 
 .winter-track {
@@ -430,10 +431,13 @@ body {
 
 .winter-slider :is(button, output) {
   position: absolute;
-  background: rgb(0 0 0 / 65%);
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
   color: white;
+  mix-blend-mode: difference;
   font: inherit;
-  border: 1px solid rgb(255 255 255 / 45%);
 }
 
 .winter-slider button {
@@ -441,22 +445,18 @@ body {
   transform: translateY(-50%);
   width: 44px;
   height: 44px;
-  border-radius: 50%;
-  font-size: 22px;
-  padding: 0;
+  font-size: 26px;
 }
 
 .winter-slider button:first-of-type { left: 2%; }
 .winter-slider button:last-of-type { right: 2%; }
-.winter-slider button:disabled { opacity: 0.32; }
-.winter-slider button:enabled:hover { background: black; }
+.winter-slider button:disabled { opacity: 0.35; }
+.winter-slider button:enabled:hover { transform: translateY(-50%) scale(1.15); }
 
 .winter-slider output {
-  left: 50%;
-  transform: translateX(-50%);
-  bottom: 4%;
-  font-size: 13px;
-  padding: 4px 12px;
-  border-radius: 20px;
+  right: max(12px, 2%);
+  bottom: max(10px, 4%);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
   pointer-events: none;
 }
