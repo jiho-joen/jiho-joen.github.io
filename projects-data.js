@@ -24,7 +24,11 @@ const PROJECTS = [
     summary: "", body: "" },
   { id: 7, titleKr: "멸종,위기,사랑(팬아트)", titleEn: "Endangered Love(Fan Art)", year: 2026, categories: ["Lettering", "Editorial"], ratio: "square", thumbnail: "assets/works/7_thumb.webp",
     summary: "", body: "" },
-  { id: 8, titleKr: "바지락", titleEn: "Bajirak' is also a 'rak'", year: 2026, categories: ["Lettering"], ratio: "square", thumbnail: "assets/works/8_thumb.webp",
+  { id: 8, titleKr: "바지락", titleEn: "Bajirak' is also a 'rak'", year: 2026, categories: ["Lettering"], ratio: "portrait", thumbnail: "assets/projects/bajirak/blue.jpg",
+    variations: [
+      { src: "assets/projects/bajirak/diagonal.jpg", alt: "바지락 흑백 레터링 대각선 배열" },
+      { src: "assets/projects/bajirak/horizontal.jpg", alt: "바지락 흑백 레터링 가로 배열" }
+    ],
     summary: "", body: "" },
   { id: 9, titleKr: "연하장: 퀘이츠 링 넣기", titleEn: "New Year's Card: Including the Quates Ring", year: 2026, categories: ["Lettering"], ratio: "square", thumbnail: "assets/works/9_thumb.webp",
     summary: "", body: "" },

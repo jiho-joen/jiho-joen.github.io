@@ -108,6 +108,23 @@ body {
 
 .project-process img { width: 100%; height: auto; }
 .project-process p { font-size: 15px; line-height: 1.7; margin: 0 0 20px; word-break: keep-all; }
+.lettering-variations {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(8px, 1.5vw, 20px);
+  margin-top: clamp(8px, 1.5vw, 20px);
+}
+
+.lettering-variations img {
+  width: 100%;
+  height: auto;
+}
+
+.project-image-wrap:has(+ .lettering-variations) {
+  max-width: 720px;
+  margin-inline: auto;
+}
+
 .draft-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

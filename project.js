@@ -52,6 +52,18 @@ if (project.id === 3) {
   } else {
     projectImage.src = project.result || project.thumbnail || thumbUrl(project);
     projectImage.alt = project.result ? project.titleKr + " 최종 포스터 목업" : project.titleEn;
+    if (project.variations) {
+      projectImage.alt = project.titleKr + " 파란색 레터링";
+      const grid = document.createElement("div");
+      grid.className = "lettering-variations";
+      for (const { src, alt } of project.variations) {
+        const image = new Image(1080, 1440);
+        image.src = src;
+        image.alt = alt;
+        grid.append(image);
+      }
+      projectImage.parentElement.after(grid);
+    }
     if (project.drafts) {
       const section = document.createElement("section");
       section.className = "project-drafts";
