@@ -50,8 +50,21 @@ if (project.id === 3) {
     heading.textContent = "팜플렛 미리보기";
     document.getElementById("project-book").prepend(heading);
   } else {
-    projectImage.src = project.thumbnail || thumbUrl(project);
-    projectImage.alt = project.titleEn;
+    projectImage.src = project.result || project.thumbnail || thumbUrl(project);
+    projectImage.alt = project.result ? project.titleKr + " 최종 포스터 목업" : project.titleEn;
+    if (project.drafts) {
+      const section = document.createElement("section");
+      section.className = "project-drafts";
+      section.innerHTML = '<h2>1차 시안</h2><div class="draft-grid"></div>';
+      const grid = section.querySelector(".draft-grid");
+      project.drafts.forEach((description, i) => {
+        const image = new Image(1400, 1980);
+        image.src = project.result.replace("result.webp", `draft-${i + 1}.webp`);
+        image.alt = `${project.titleKr} 시안 ${i + 1} — ${description}`;
+        grid.append(image);
+      });
+      projectImage.parentElement.after(section);
+    }
   }
 }
 

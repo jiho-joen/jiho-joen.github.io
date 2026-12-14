@@ -108,6 +108,20 @@ body {
 
 .project-process img { width: 100%; height: auto; }
 .project-process p { font-size: 15px; line-height: 1.7; margin: 0 0 20px; word-break: keep-all; }
+.draft-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 2vw, 24px);
+}
+
+.draft-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .08);
+}
+
+.project-drafts h2,
 .project-process h2,
 .project-book h2 {
   margin: 40px 0 16px;
