@@ -181,7 +181,6 @@ if (project.id === 3) {
   } else if (project.slides) {
     const gallery = document.createElement("div");
     const folder = project.slideFolder ?? project.thumbnail.slice(0, project.thumbnail.lastIndexOf("/") + 1);
-    const firstSlideNumber = project.firstSlideNumber ?? 1;
     project.slides.forEach((alt, i) => {
       const image = i === 0 ? projectImage : new Image();
       image.className = "project-image";
@@ -192,7 +191,7 @@ if (project.id === 3) {
         image.loading = "lazy";
         gallery.append(image);
       }
-      image.src = folder + (firstSlideNumber + i) + ".webp";
+      image.src = folder + (project.slideNumbers?.[i] ?? i + 1) + ".webp";
     });
     if (project.viewerUrl) {
       const viewer = document.createElement("iframe");
